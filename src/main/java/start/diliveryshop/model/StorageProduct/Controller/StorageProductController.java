@@ -1,6 +1,7 @@
 package start.diliveryshop.model.StorageProduct.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +13,7 @@ import start.diliveryshop.model.StorageProduct.StorageProduct;
 
 import java.util.List;
 
+@Tag(name = "Подсчет количества продуктов на складе")
 @RestController
 public class StorageProductController {
 

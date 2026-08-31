@@ -1,6 +1,7 @@
 package start.diliveryshop.model.Product.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,7 @@ import start.diliveryshop.model.Product.Service.ProductService;
 
 import java.util.List;
 
+@Tag(name = "Продукт, и его информация")
 @RestController
 public class ProductController {
     private ProductService productService;
@@ -23,8 +25,8 @@ public class ProductController {
 
     @PostMapping("/product")
     @Operation(summary = "Cоздать продукт", description = "создает продукт с помощью json")
-    public ResponseEntity<ProductResponceDTO> createProduct(@Valid @RequestBody ProductCreateDTO productCreateDTO){
-        return ResponseEntity.ok(productService.createProduct(productCreateDTO));
+    public ResponseEntity<ProductResponceDTO> createProduct(@Valid @RequestBody ProductCreateDTO dto){
+        return ResponseEntity.ok(productService.createProduct(dto));
     }
 
     @GetMapping("/product/{id}")
@@ -41,14 +43,14 @@ public class ProductController {
 
     @PutMapping("/product/name/{id}")
     @Operation(summary = "изменить имя продукту")
-    public ResponseEntity<ProductResponceDTO> updateNameProduct(@Valid @RequestBody ProductUpdateNameDTO productUpdateNameDTO, @PathVariable int id){
-        return ResponseEntity.ok(productService.updateNameProduct(productUpdateNameDTO,id));
+    public ResponseEntity<ProductResponceDTO> updateNameProduct(@Valid @RequestBody ProductUpdateNameDTO dto, @PathVariable int id){
+        return ResponseEntity.ok(productService.updateNameProduct(dto,id));
     }
 
     @PutMapping("/product/price/{id}")
     @Operation(summary = "изменить цену продукта")
-    public ResponseEntity<ProductResponceDTO> updatePriceProduct(@Valid @RequestBody ProductUpdatePriceDTO productUpdatePriceDTO, @PathVariable int id){
-        return ResponseEntity.ok(productService.updatePriceProduct(productUpdatePriceDTO,id));
+    public ResponseEntity<ProductResponceDTO> updatePriceProduct(@Valid @RequestBody ProductUpdatePriceDTO dto, @PathVariable int id){
+        return ResponseEntity.ok(productService.updatePriceProduct(dto,id));
     }
 
     @DeleteMapping("/product/{id}")

@@ -1,6 +1,7 @@
 package start.diliveryshop.model.Orders.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +14,7 @@ import start.diliveryshop.model.Orders.Service.OrderService;
 
 import java.util.List;
 
+@Tag(name = "Оформление заказа, присваивать пользователю")
 @RestController
 public class OrderController {
     private OrderService orderService;
@@ -48,8 +50,8 @@ public class OrderController {
 
     @PutMapping("/order/{id}/user/")
     @Operation(summary = "изменение id юзера")
-    public ResponseEntity<OrderRespondeDTO> updateOrderBYswitchUser(@Valid @RequestBody OrderSwitchUserDTO orderSwitchUserDTO,@PathVariable int id){
-        return ResponseEntity.ok(orderService.uppdateUser(orderSwitchUserDTO, id));
+    public ResponseEntity<OrderRespondeDTO> updateOrderBYswitchUser(@Valid @RequestBody OrderSwitchUserDTO dto,@PathVariable int id){
+        return ResponseEntity.ok(orderService.uppdateUser(dto, id));
     }
 
 }

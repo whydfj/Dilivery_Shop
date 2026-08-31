@@ -1,6 +1,7 @@
 package start.diliveryshop.model.Storage.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +12,7 @@ import start.diliveryshop.model.Storage.Service.StorageService;
 
 import java.util.List;
 
+@Tag(name = "Информация о складах")
 @RestController
 public class StorageController {
     StorageService storageService;
@@ -21,8 +23,8 @@ public class StorageController {
 
     @PostMapping("/storage")
     @Operation(summary = "Cоздать склад", description = "создает склад с помощью json")
-    public ResponseEntity<StorageResponceDTO> createStorage(@Valid @RequestBody StorageCreateDTO storageCreateDTO){
-        return ResponseEntity.ok(storageService.createStorage(storageCreateDTO));
+    public ResponseEntity<StorageResponceDTO> createStorage(@Valid @RequestBody StorageCreateDTO dto){
+        return ResponseEntity.ok(storageService.createStorage(dto));
     }
 
     @GetMapping("/storage/{id}")
@@ -39,8 +41,8 @@ public class StorageController {
 
     @PutMapping("/storage/{id}")
     @Operation(summary = "изменить имя складу по id и json")
-    public ResponseEntity<StorageResponceDTO> updateNameStorage(@PathVariable int id,@Valid @RequestBody StorageUpdateNameDTO storageUpdateNameDTO){
-        return ResponseEntity.ok(storageService.updateStorageName(storageUpdateNameDTO,id));
+    public ResponseEntity<StorageResponceDTO> updateNameStorage(@PathVariable int id,@Valid @RequestBody StorageUpdateNameDTO dto){
+        return ResponseEntity.ok(storageService.updateStorageName(dto,id));
     }
 
     @DeleteMapping("/storage/{id}")

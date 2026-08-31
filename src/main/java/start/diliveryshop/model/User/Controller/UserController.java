@@ -1,6 +1,7 @@
 package start.diliveryshop.model.User.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +15,7 @@ import start.diliveryshop.model.User.User;
 
 import java.util.List;
 
+@Tag(name = "Пользователь и его информация")
 @RestController
 public class UserController {
 
@@ -25,8 +27,8 @@ public class UserController {
 
     @PostMapping("/user")
     @Operation(summary = "Cоздать пользователя", description = "создает пользователя с помощью json")
-    public ResponseEntity<UserResponceDTO> createUser(@Valid @RequestBody UserCreateDTO userCreateDTO) {
-        return ResponseEntity.ok(UserMapper.convert_User_TO_UserResponceDTO(userService.createUser(userCreateDTO)));
+    public ResponseEntity<UserResponceDTO> createUser(@Valid @RequestBody UserCreateDTO dto) {
+        return ResponseEntity.ok(UserMapper.convert_User_TO_UserResponceDTO(userService.createUser(dto)));
     }
 
     @GetMapping("/user/{id}")
@@ -49,14 +51,14 @@ public class UserController {
 
     @PutMapping("/user/adres/{id}")
     @Operation(summary = "изменяет адресс пользователю",description = "изменяет адресс пользователю по его id" )
-    public ResponseEntity<UserResponceDTO> updateUserAdressById(@PathVariable int id,@Valid @RequestBody UserUpdateAdressDTO userUpdateAdressDTO){
-        return ResponseEntity.ok(UserMapper.convert_User_TO_UserResponceDTO(userService.updateAdress(userUpdateAdressDTO,id)));
+    public ResponseEntity<UserResponceDTO> updateUserAdressById(@PathVariable int id,@Valid @RequestBody UserUpdateAdressDTO dto){
+        return ResponseEntity.ok(UserMapper.convert_User_TO_UserResponceDTO(userService.updateAdress(dto,id)));
     }
 
     @PutMapping("/user/email/{id}")
     @Operation(summary = "изменяет почту пользователю",description = "изменяет почту пользователю по его id" )
-    public ResponseEntity<UserResponceDTO> updateUserEmailById(@PathVariable int id,@Valid @RequestBody UserUpdateEmailDTO userUpdateEmailDTO){
-        return ResponseEntity.ok(UserMapper.convert_User_TO_UserResponceDTO(userService.updateEmail(userUpdateEmailDTO,id)));
+    public ResponseEntity<UserResponceDTO> updateUserEmailById(@PathVariable int id,@Valid @RequestBody UserUpdateEmailDTO dto){
+        return ResponseEntity.ok(UserMapper.convert_User_TO_UserResponceDTO(userService.updateEmail(dto,id)));
     }
 
 

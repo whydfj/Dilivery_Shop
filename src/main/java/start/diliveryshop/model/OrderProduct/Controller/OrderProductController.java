@@ -1,6 +1,7 @@
 package start.diliveryshop.model.OrderProduct.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -10,6 +11,7 @@ import start.diliveryshop.model.OrderProduct.Service.OrderProductService;
 
 import java.util.List;
 
+@Tag(name = "Список продуктов в заказе")
 @RestController
 public class OrderProductController {
     private OrderProductService orderProductService;
@@ -20,8 +22,8 @@ public class OrderProductController {
 
     @PostMapping("orderProduct/")
     @Operation(summary = "Создать список заказа")
-    public ResponseEntity<OrderProductResponceDTO> createNewOrderProduct(@Valid @RequestBody OrderProductCreateDTO orderProductCreateDTO){
-        return ResponseEntity.ok(orderProductService.saveOrderProduct(orderProductCreateDTO));
+    public ResponseEntity<OrderProductResponceDTO> createNewOrderProduct(@Valid @RequestBody OrderProductCreateDTO dto){
+        return ResponseEntity.ok(orderProductService.saveOrderProduct(dto));
     }
 
     @GetMapping("ordersProduct/")
