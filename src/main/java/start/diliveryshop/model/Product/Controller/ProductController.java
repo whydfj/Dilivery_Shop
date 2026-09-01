@@ -6,10 +6,7 @@ import jakarta.validation.Valid;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import start.diliveryshop.model.Product.DTO.ProductCreateDTO;
-import start.diliveryshop.model.Product.DTO.ProductResponceDTO;
-import start.diliveryshop.model.Product.DTO.ProductUpdateNameDTO;
-import start.diliveryshop.model.Product.DTO.ProductUpdatePriceDTO;
+import start.diliveryshop.model.Product.DTO.*;
 import start.diliveryshop.model.Product.Service.ProductService;
 
 import java.util.List;
@@ -51,6 +48,12 @@ public class ProductController {
     @Operation(summary = "изменить цену продукта")
     public ResponseEntity<ProductResponceDTO> updatePriceProduct(@Valid @RequestBody ProductUpdatePriceDTO dto, @PathVariable int id){
         return ResponseEntity.ok(productService.updatePriceProduct(dto,id));
+    }
+
+    @PutMapping("/product/price_cost/{id}")
+    @Operation(summary = "изменить закупочную цену продукта")
+    public ResponseEntity<ProductResponceDTO> updatePriceCostProduct(@Valid @RequestBody ProductUpdatePriceCostDTO dto, @PathVariable int id){
+        return ResponseEntity.ok(productService.updatePriceCostProduct(dto,id));
     }
 
     @DeleteMapping("/product/{id}")

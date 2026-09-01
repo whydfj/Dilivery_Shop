@@ -47,19 +47,19 @@ public class StorageProductController {
         storageProductService.deleteStorageProduct(id);
     }
 
-    @PostMapping("/search/by-product")
+    @GetMapping("/search/by-product")
     @Operation(summary = "Найти на каких складах лежит конкретный продукт", description = "Передавать product_id в RequestBody")
     public ResponseEntity<List<StorageProductResponceDTO>> findByidProduct(@Valid @RequestBody StorageProductFindAndUpdateByProduct dto) {
         return ResponseEntity.ok(storageProductService.findByidProduct(dto));
     }
 
-    @PostMapping("/search/by-storage")
+    @GetMapping("/search/by-storage")
     @Operation(summary = "Посмотреть все товары на конкретном складе", description = "Передавать storage_id в RequestBody")
     public ResponseEntity<List<StorageProductResponceDTO>> findByIdStorage(@Valid @RequestBody StorageProductFindAndUpdateByStorage dto) {
         return ResponseEntity.ok(storageProductService.findByIdStorage(dto));
     }
 
-    @PostMapping("/search/exact")
+    @GetMapping("/search/exact")
     @Operation(summary = "Найти точное количество конкретного товара на конкретном складе")
     public ResponseEntity<StorageProductResponceDTO> findByIdProductAndStorage(@Valid @RequestBody StorageProductFindByIdStorageAndProduct dto) {
         return ResponseEntity.ok(storageProductService.findByIdProductAndStorage(dto));

@@ -1,10 +1,7 @@
 package start.diliveryshop.model.Product.Service;
 
 import org.springframework.stereotype.Service;
-import start.diliveryshop.model.Product.DTO.ProductCreateDTO;
-import start.diliveryshop.model.Product.DTO.ProductResponceDTO;
-import start.diliveryshop.model.Product.DTO.ProductUpdateNameDTO;
-import start.diliveryshop.model.Product.DTO.ProductUpdatePriceDTO;
+import start.diliveryshop.model.Product.DTO.*;
 import start.diliveryshop.model.Product.Exception.ProductExceptionNotFound;
 import start.diliveryshop.model.Product.Mapper.ProductMapper;
 import start.diliveryshop.model.Product.Product;
@@ -25,8 +22,8 @@ public class ProductService {
 
     public ProductResponceDTO createProduct(ProductCreateDTO productCreateDTO){
         Product product = ProductMapper.convert_ProductCreateDTO_TO_Product(productCreateDTO);
-        if(product.getCost_price().compareTo(product.getPrice_product())>0){
-            throw new IllegalArgumentException("Продажная цена больше чем закупная");
+        if(product.getCost_price().compareTo(product.getPrice_product())>=0){
+            throw new IllegalArgumentException("Продажная цена не может быть меньше закупной цены");
         }
         return ProductMapper.convert_Product_TO_ProductResponceDTO(productRepository.save(product));
     }
@@ -54,13 +51,27 @@ public class ProductService {
     public ProductResponceDTO updatePriceProduct(ProductUpdatePriceDTO productUpdatePriceDTO, int id){
         Product product = productRepository.findById(id).orElseThrow(()-> new ProductExceptionNotFound("Продукт с таким id"+id+" не найден"));
         product.setPrice_product(productUpdatePriceDTO.getPrice_product());
+        if(product.getCost_price().compareTo(product.getPrice_product())>=0){
+            throw new IllegalArgumentException("Продажная цена не может быть меньше закупной цены");
+        }
         return ProductMapper.convert_Product_TO_ProductResponceDTO(product);
+    }
+
+    public ProductResponceDTO updatePriceCostProduct(ProductUpdatePriceCostDTO productUpdatePriceCostDTOPriceDTO, int id){
+        Product product = productRepository.findById(id).orElseThrow(()-> new ProductExceptionNotFound("Продукт с таким id"+id+" не найден"));
+        product.setCost_price(productUpdatePriceCostDTOPriceDTO.getPrice_Cost());
+
+        if(product.getCost_price().compareTo(product.getPrice_product())>=0){
+            throw new IllegalArgumentException("Продажная цена не может быть меньше закупной цены");
+        }
+        return ProductMapper.convert_Product_TO_ProductResponceDTO(productRepository.save(product));
     }
 
     public void deleteProduct(int id){
         Product product = productRepository.findById(id).orElseThrow(()-> new ProductExceptionNotFound("Продукт с таким id"+id+" не найден"));
         productRepository.delete(product);
     }
+
 
 
 
