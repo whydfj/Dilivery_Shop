@@ -1,6 +1,5 @@
 package start.diliveryshop.model.OrderProduct.Service;
 
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,10 +16,8 @@ import start.diliveryshop.model.Product.Exception.ProductExceptionNotFound;
 import start.diliveryshop.model.Product.Repository.ProductRepository;
 import start.diliveryshop.model.Storage.Exception.StorageExceptionNotFound;
 import start.diliveryshop.model.Storage.Repository.StorageRepository;
-import start.diliveryshop.model.StorageProduct.DTO.StorageProductCreateDTO;
 import start.diliveryshop.model.StorageProduct.DTO.StorageProductUpdateValue;
 import start.diliveryshop.model.StorageProduct.Service.StorageProductService;
-import start.diliveryshop.model.StorageProduct.StorageProduct;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -63,7 +60,7 @@ public class OrderProductService {
 
         OrderProduct orderProductSaved = orderProductRepository.save(orderProduct);
 
-        orderService.recalculateOrderPrice(order_id);
+        orderService.recalculateOrderPriceAndCostPrice(order_id);
 
         return OrderProductMapper.convert_OrderProduct_TO_OrderProductResponceDTO(orderProductSaved);
     }
@@ -98,9 +95,8 @@ public class OrderProductService {
         orderProductRepository.delete(orderProduct);
         orderProductRepository.flush();
 
-        orderService.recalculateOrderPrice(order_id);
+        orderService.recalculateOrderPriceAndCostPrice(order_id);
     }
-
 
 
 }

@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import start.diliveryshop.model.Orders.DTO.OrderCreateDTO;
+import start.diliveryshop.model.Orders.DTO.OrderRespondeCostPriceDTO;
 import start.diliveryshop.model.Orders.DTO.OrderRespondeDTO;
 import start.diliveryshop.model.Orders.DTO.OrderSwitchUserDTO;
 import start.diliveryshop.model.Orders.Mapper.OrderMapper;
@@ -48,10 +49,22 @@ public class OrderController {
     }
 
 
-    @PutMapping("/order/{id}/user/")
+    @PutMapping("/order/user/{id}")
     @Operation(summary = "изменение id юзера")
     public ResponseEntity<OrderRespondeDTO> updateOrderBYswitchUser(@Valid @RequestBody OrderSwitchUserDTO dto,@PathVariable int id){
         return ResponseEntity.ok(orderService.uppdateUser(dto, id));
+    }
+
+    @GetMapping("/orders/user/{id}/cost")
+    @Operation(summary = "Высчитывание зароботка по заказам юзера")
+    public ResponseEntity<List<OrderRespondeCostPriceDTO>> findByIdUserReturnCost(@PathVariable int id){
+        return ResponseEntity.ok(orderService.findByIdUserIdReturnCostPrice(id));
+    }
+
+    @GetMapping("order/{id}/user/cost")
+    @Operation(summary =  "Высчитывание зароботка по заказу")
+    public ResponseEntity<OrderRespondeCostPriceDTO> findByIdReturnCost(@PathVariable int id){
+        return ResponseEntity.ok(orderService.findByIDReturnCostPrice(id));
     }
 
 }

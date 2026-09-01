@@ -2,7 +2,6 @@ package start.diliveryshop.model.Orders;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import start.diliveryshop.model.OrderProduct.OrderProduct;
 import start.diliveryshop.model.User.User;
 
@@ -22,12 +21,17 @@ public class Orders {
     @NotNull(message = "Поле обязательно к заполнению")
     private User user;
 
+    @Column(name = "cost_price", nullable = false)
+    @NotNull(message = "Поле обязательно к заполнению")
+    private BigDecimal cost_Prcie;
+
     @Column(nullable = false)
     @NotNull(message = "Поле обязательно к заполнению")
     private BigDecimal price_all;
 
     @OneToMany(mappedBy = "orders", cascade = CascadeType.ALL)
-    List<OrderProduct> orderProducts = new ArrayList<>();
+    private List<OrderProduct> orderProducts = new ArrayList<>();
+
 
     public List<OrderProduct> getOrderProducts() {
         return orderProducts;
@@ -42,7 +46,11 @@ public class Orders {
         this.price_all = price_all;
     }
 
-
+    public Orders(User user, BigDecimal cost_Prcie, BigDecimal price_all) {
+        this.user = user;
+        this.cost_Prcie = cost_Prcie;
+        this.price_all = price_all;
+    }
 
     public Orders() {
     }
@@ -69,5 +77,13 @@ public class Orders {
 
     public void setPrice_all(BigDecimal price_all) {
         this.price_all = price_all;
+    }
+
+    public @NotNull(message = "Поле обязательно к заполнению") BigDecimal getCost_Prcie() {
+        return cost_Prcie;
+    }
+
+    public void setCost_Prcie(@NotNull(message = "Поле обязательно к заполнению") BigDecimal cost_Prcie) {
+        this.cost_Prcie = cost_Prcie;
     }
 }

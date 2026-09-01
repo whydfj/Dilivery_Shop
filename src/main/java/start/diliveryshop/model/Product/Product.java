@@ -27,6 +27,10 @@ public class Product {
     @NotNull(message = "Поле обязательно к заполнению")
     private BigDecimal price_product;
 
+    @Column(nullable = false)
+    @NotNull(message = "Поле обязательно к заполнению")
+    private BigDecimal cost_price;
+
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
     List<OrderProduct> orderProducts = new ArrayList<>();
 
@@ -46,10 +50,10 @@ public class Product {
         this.price_product = price_product;
     }
 
-    public Product(int id, String name, BigDecimal price_product) {
-        this.id = id;
+    public Product(String name, BigDecimal price_product, BigDecimal cost_price) {
         this.name = name;
         this.price_product = price_product;
+        this.cost_price = cost_price;
     }
 
     public List<StorageProduct> getStorageProductList() {
@@ -85,5 +89,13 @@ public class Product {
 
     public void setPrice_product(BigDecimal price_product) {
         this.price_product = price_product;
+    }
+
+    public @NotNull(message = "Поле обязательно к заполнению") BigDecimal getCost_price() {
+        return cost_price;
+    }
+
+    public void setCost_price(@NotNull(message = "Поле обязательно к заполнению") BigDecimal cost_price) {
+        this.cost_price = cost_price;
     }
 }

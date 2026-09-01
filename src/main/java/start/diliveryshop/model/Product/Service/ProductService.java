@@ -25,6 +25,9 @@ public class ProductService {
 
     public ProductResponceDTO createProduct(ProductCreateDTO productCreateDTO){
         Product product = ProductMapper.convert_ProductCreateDTO_TO_Product(productCreateDTO);
+        if(product.getCost_price().compareTo(product.getPrice_product())>0){
+            throw new IllegalArgumentException("Продажная цена больше чем закупная");
+        }
         return ProductMapper.convert_Product_TO_ProductResponceDTO(productRepository.save(product));
     }
 
